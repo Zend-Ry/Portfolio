@@ -1,0 +1,188 @@
+// Styles relating to the Initial Text
+._grabber {
+  width: 1280px;
+  margin: 0 auto;
+}
+._nameHeader {
+  padding-top: 35vh;
+}
+._taglineHeader {
+  transform: translateY(-3em);
+}
+.tagline{
+  display: inline-block;
+}
+
+// Styles relating only to the About section
+._about {
+  height: 600px;
+  transition: 0.5s;
+  // Styles for the Left side, containing the profile picture and social links
+  ._profilePicture {
+    width: 300px;
+    height: 300px;
+    position: relative;
+    z-index: 1;
+  }
+  ._socials {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 300px;
+    z-index: 3;
+
+    ._Icon {
+      display: inline-block;
+      margin: 0 .5em;
+      padding: .75em;
+      background-color: var(--CircleBackground);
+      border-radius: 100%;
+
+      &:hover {
+        cursor: pointer;
+        transition: 0.1s;
+        color: var(--MainAccent);
+        background-color: var(--CircleBackground);
+        border-radius: 100%;
+        text-shadow: 0 0 15px var(--MainAccent);
+        animation: shake 1s;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+      }
+    }
+  }
+  ._socialLinks {
+    width: 300px;
+    height: 50px;
+    position: relative;
+    z-index: 3;
+  }
+  ._socialArrow {
+    width: 40px;
+    height: 40px;
+    position: relative;
+    transform: translateX(140px) translateY(15px);
+    z-index: 3;
+  }
+  ._getInTouchHeader {
+    width: max-content;
+    position: relative;
+    font-family: var(--SpecialtyFont);
+    font-size: 1.5em;
+    color: var(--MainAccent);
+    margin-left: 115px;
+    margin-top: 5px;
+    rotate: -15deg;
+    z-index: 3;
+    animation: smoothRocking 2s infinite;
+  }
+
+  // Styles for the Right side, containing the about information
+  ._aboutInfoBox {
+    width: 88%;
+    height: 550px;
+    margin-left: 12%;
+    transform: translateY(-400px);
+    background: var(--Background-Light);
+    transition: 0.5s;
+  }
+  // Safe zone
+  ._aboutSafeZone {
+    width: 75%;
+    height: 90%;
+    margin-left: 17.5%;
+    padding-top: 1.5em;
+    // Text
+    ._aboutSubHeader {
+      font-size: .65em;
+      font-weight: normal;
+    }
+    ._gradient{
+      width: 80%;
+      height: 12em;
+      margin-left: -1em;
+      background: linear-gradient(0, var(--Background-Light) 60%, var(--Background-Light-Faded));
+      position: absolute;
+      bottom: 1.5em;
+      filter: blur(5px);
+    }
+    // Bottom section
+    ._readMore {
+      font-family: var(--SpecialtyFont);
+      font-size: 1.15em;
+      color: var(--MainAccent);
+      position: absolute;
+      display: flex;
+      width: max-content;
+      bottom: .75em;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      transition: 0.2s;
+
+      ._readMoreArrow {
+        height: 40px;
+        width: 40px;
+        display: flex;
+        transition: 0.4s;
+
+        ._rotated {
+          transform: rotate(180deg);
+        }
+      }
+
+      &:hover {
+        cursor: pointer;
+        text-shadow: 0 0 15px var(--MainAccent);
+
+        #AnimationLink {
+          animation: bounce 1s;
+          animation-iteration-count: infinite;
+        }
+      }
+    }
+    ._cv {
+      float: right;
+      position: absolute;
+      bottom: 1em;
+      right: 5em;
+      display: flex;
+      flex-direction: column;
+
+      ._downloadCV {
+        // Button Design
+        font-family: var(--SecondaryFont);
+        font-size: 1.5em;
+        font-weight: bolder;
+        color: var(--Background-Dark);
+        background-color: var(--MainAccent);
+        border-radius: 10em;
+        display: flex;
+        justify-content: center;
+        padding: 0.45em 1.5em;
+        transition: 0.1s;
+
+        &:hover {
+          cursor: pointer;
+          background-color: var(--Background-Dark);
+          outline: var(--MainAccent) .25em solid;
+          color: var(--MainAccent);
+        }
+      }
+
+      ._cvAge {
+        margin: 0.5em 1em;
+        font-family: var(--SecondaryFont);
+        font-size: 1em;
+        font-weight: normal;
+        float: right;
+        display: flex;
+        justify-content: center;
+      }
+    }
+  }
+}
+

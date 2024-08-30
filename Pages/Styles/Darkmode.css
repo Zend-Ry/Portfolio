@@ -1,0 +1,14 @@
+:root {
+  --Background-Dark: #31333C;
+  --Background-Dark-Faded: #31333CB2;
+  --Background-Light: #3A3D49;
+  --Background-Light-Faded: #3A3D49B2;
+  --PrimaryText: #dcdad1;
+  --SecondaryText: #9d9a8f;
+  --Overlay: #393C4433;
+  --OverlayHover: #393C4499;
+  --DropShadow: #21232C;
+  --CircleBackground: #2C2C2C;
+}
+
+/*# sourceMappingURL=Darkmode.css.map */

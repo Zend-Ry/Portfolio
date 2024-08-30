@@ -1,0 +1,197 @@
+:root {
+  --PageStart: 15vh;
+  --SectionSpacing: 10vh;
+  --MainFont: "Koulen", "Bahnschrift Bold", sans-serif;
+  --SecondaryFont: "JetBrains Mono ExtraLight", monospace;
+  --SpecialtyFont: "Jua";
+  font-family: var(--MainFont);
+  --MainAccent: #5fbe86;
+  --TintedAccent: #3a9985;
+  --TransparentAccent: #3a998533;
+  --Debug-Red: #ff0000;
+  --Debug-Green: #00ff00;
+  --Debug-Blue: #0000ff;
+  --Debug-White: #ffffff;
+  --Debug-Yellow: #ffff00;
+}
+
+html, body {
+  padding: 0;
+  margin: 0;
+  background-color: var(--Background-Dark);
+  color: var(--PrimaryText);
+}
+
+a {
+  text-decoration: none;
+  color: var(--PrimaryText);
+}
+
+::selection, ::-moz-selection {
+  background-color: var(--MainAccent);
+  color: var(--PrimaryText);
+}
+
+h1 {
+  font-size: 5em;
+  font-weight: normal;
+  margin: 0;
+  padding: 0;
+}
+
+h2, h3 {
+  font-family: var(--SecondaryFont);
+  font-size: 2em;
+  font-weight: 700;
+  color: var(--SecondaryText);
+  margin: 0;
+  padding: 0;
+}
+
+h3 {
+  font-size: 1.15em;
+  text-align: justify;
+}
+
+._safeZone {
+  width: 1920px;
+  margin: 0 auto;
+}
+
+._landing {
+  width: 1280px;
+  margin: 0 auto;
+}
+
+._coloured {
+  color: var(--MainAccent);
+}
+
+._rounded {
+  border-radius: 20px;
+}
+
+._transition {
+  transition: 0.2s;
+}
+
+._prevent-select {
+  -webkit-user-select: none; /* Safari */
+  -ms-user-select: none; /* IE 10 and IE 11 */
+  user-select: none; /* Standard syntax */
+}
+
+@keyframes shake {
+  0% {
+    transform: translate(0, 0) rotate(6deg) scale(1);
+  }
+  10% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  20% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  30% {
+    transform: translate(0, 0) rotate(-7deg) scale(1.05);
+  }
+  40% {
+    transform: translate(0, 0) rotate(2deg) scale(0.95);
+  }
+  50% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  60% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  70% {
+    transform: translate(0, 0) rotate(3deg) scale(1);
+  }
+  80% {
+    transform: translate(0, 0) rotate(0deg) scale(1.05);
+  }
+  90% {
+    transform: translate(0, 0) rotate(-7deg) scale(0.9);
+  }
+  100% {
+    transform: translate(0, 0) rotate(3deg) scale(1);
+  }
+}
+@keyframes smoothRocking {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-5px);
+  }
+  60% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes slideUpFade {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0.5em);
+    opacity: 0;
+  }
+}
+@keyframes slideDownFade {
+  0% {
+    transform: translateY(-0.5em);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.dbg-red {
+  border: 1px solid var(--Debug-Red);
+}
+
+.dgb-green {
+  border: 1px solid var(--Debug-Green);
+}
+
+.dbg-blue {
+  border: 1px solid var(--Debug-Blue);
+}
+
+.dbg-white {
+  border: 1px solid var(--Debug-White);
+}
+
+.dbg-yellow {
+  border: 1px solid var(--Debug-Yellow);
+}
+
+/*# sourceMappingURL=Globals.css.map */
