@@ -1,0 +1,114 @@
+// Copyright © 2024, Riley Daigle - No Rights Reserved
+//
+// Code: Debug Styles
+// This style sheet is used to debug the site. It is not included in the final build.
+// It is used to quickly identify elements on the page that are not behaving as expected.
+// It will provide a border around the element with a color that is easily identifiable.
+// It may slightly change the layout of the page, and testing should be done with caution.
+
+
+:root{
+// Debug.scss Colors
+--Debug-Red: #ff0000;
+--Debug-Green: #00ff00;
+--Debug-Blue: #0000ff;
+--Debug-White: #ffffff;
+--Debug-Yellow: #ffff00;
+--Debug-Black: #000000;
+--Debug-Purple: #800080;
+--Debug-Orange: #ffa500;
+--Debug-Pink: #ffc0cb;
+--Debug-Gray: #808080;
+--Debug-Brown: #a52a2a;
+--Debug-Cyan: #00ffff;
+--Debug-Lime: #00ff00;
+--Debug-Magenta: #ff00ff;
+--Debug-Silver: #c0c0c0;
+--Debug-Gold: #ffd700;
+--Debug-Turquoise: #40e0d0;
+--Debug-Violet: #ee82ee;
+--Debug-Amber: #ffbf00;
+--Debug-Azure: #f0ffff;
+--Debug-Coral: #ff7f50;
+--Debug-Crimson: #dc143c;
+--Debug-Indigo: #4b0082;
+--Debug-Lavender: #e6e6fa;
+--Debug-Maroon: #800000;
+}
+
+// Debug Styles
+.dbg-red {
+  border: 1px solid var(--Debug-Red);
+}
+.dgb-green {
+  border: 1px solid var(--Debug-Green);
+}
+.dbg-blue {
+  border: 1px solid var(--Debug-Blue);
+}
+.dbg-white {
+  border: 1px solid var(--Debug-White);
+}
+.dbg-yellow {
+  border: 1px solid var(--Debug-Yellow);
+}
+.dbg-black {
+  border: 1px solid var(--Debug-Black);
+}
+.dbg-purple {
+  border: 1px solid var(--Debug-Purple);
+}
+.dbg-orange {
+  border: 1px solid var(--Debug-Orange);
+}
+.dbg-pink {
+  border: 1px solid var(--Debug-Pink);
+}
+.dbg-gray {
+  border: 1px solid var(--Debug-Gray);
+}
+.dbg-brown {
+  border: 1px solid var(--Debug-Brown);
+}
+.dbg-cyan {
+  border: 1px solid var(--Debug-Cyan);
+}
+.dbg-lime {
+  border: 1px solid var(--Debug-Lime);
+}
+.dbg-magenta {
+  border: 1px solid var(--Debug-Magenta);
+}
+.dbg-silver {
+  border: 1px solid var(--Debug-Silver);
+}
+.dbg-gold {
+  border: 1px solid var(--Debug-Gold);
+}
+.dbg-turquoise {
+  border: 1px solid var(--Debug-Turquoise);
+}
+.dbg-violet {
+  border: 1px solid var(--Debug-Violet);
+}
+.dbg-amber {
+  border: 1px solid var(--Debug-Amber);
+}
+.dbg-azure {
+  border: 1px solid var(--Debug-Azure);
+}
+.dbg-coral {
+  border: 1px solid var(--Debug-Coral);
+}
+.dbg-crimson {
+  border: 1px solid var(--Debug-Crimson);
+}
+.dbg-indigo {
+  border: 1px solid var(--Debug-Indigo);
+}
+.dbg-lavender {
+  border: 1px solid var(--Debug-Lavender);
+}
+.dbg-maroon {
+  border: 1px solid var(--Debug-Maroon);
+}

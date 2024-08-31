@@ -5,75 +5,74 @@
 <head>
     <title>_zend</title>
     <link rel="stylesheet" href="Pages/Styles/Globals.css">
-    <link rel="stylesheet" href="Pages/Styles/Darkmode.css">
-    <link rel="stylesheet" href="Pages/Styles/Modal.css">
+    <link rel="stylesheet" href="Pages/Utilities/Darkmode.css">
     <link rel="stylesheet" href="Pages/Layouts/Landing.css">
-    <script src="https://kit.fontawesome.com/2f48ce0506.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="Pages/Layouts/About.css">
+    <link rel="stylesheet" href="Pages/Scripts/Animations.css">
+    <link rel="stylesheet" href="Pages/Layouts/Repeatables.css">
+    <link rel="stylesheet" href="Pages/Styles/Debug.css">
 
+
+    <!-- JetBrains Mono, Jua, Koulen provided via Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Jua&family=Koulen&display=swap" rel="stylesheet">
 </head>
 
 <body>
-<div class="_safeZone">
-    <div class="_navbar">
-
-    </div>
-    <div class="_landing">
-        <div class="_grabber">
-            <h1 class="_nameHeader"><span class="_coloured">RILEY</span>DAIGLE.<p class="tagline" id="tld">DEVELOPER</p></h1>
-            <h2 class="_taglineHeader" id="taglineHeader">Rotating tagline of quotable things or catch alls.</h2>
+<div class="safe-zone">
+    <div class="landing">
+        <div class="introduction">
+            <h1 class="fnt-128px fnt-styl-prmry"><span class="clr-main-acnt">RILEY</span>DAIGLE.<p class="pos-inln-blk" id="tagline">DEVELOPER</p></h1>
+            <h2 class="fnt-32px fnt-styl-scndry clr-txt-scndry landing-header" id="tagline-quote">Rotating tagline of quotable things or catch alls.</h2>
         </div>
-        <div class="_hero">
-
-        </div>
-        <div class="_about" id="about">
-            <img src="Assets/Images/PlaceholderProfile.png" alt="Profile Picture" class="_profilePicture _rounded">
-            <div class="_socials">
-                <a href="https://www.instagram.com/riley.cc.daigle/" target="_blank" class="_Icon">
+        <div class="about" id="about">
+            <img src="Assets/Images/PlaceholderProfile.png" alt="Profile Picture" class="rnd-crnrs pos-rel z-ind-3">
+            <div class="social-bar">
+                <a href="https://www.instagram.com/riley.cc.daigle/" target="_blank" class="social-icon">
                     <i class="fa-brands fa-instagram fa-2xl"></i>
                 </a>
-                <a href="https://www.linkedin.com/in/riley-daigle-1799bb251/" target="_blank" class="_Icon">
+                <a href="https://www.linkedin.com/in/riley-daigle-1799bb251/" target="_blank" class="social-icon">
                     <i class="fa-brands fa-linkedin fa-2xl"></i>
                 </a>
-                <a href="https://github.com/Zend-Ry" target="_blank" class="_Icon">
+                <a href="https://github.com/Zend-Ry" target="_blank" class="social-icon">
                     <i class="fa-brands fa-github fa-2xl"></i>
                 </a>
+            </div> <!-- FIX LATER -->
+            <div id="get-in-touch">
+                <img src="Assets/Images/Arrow.png" alt="Arrow" class="social-arrow pos-rel z-ind-2">
+                <h3 class="social-attraction-text pos-rel wdth-max-cntnt fnt-styl-trshry fnt-24px clr-main-acnt z-ind-1">Get in touch!</h3>
             </div>
-            <div class="_getInTouch">
-                <img src="Assets/Images/Arrow.png" alt="Arrow" class="_socialArrow">
-                <h3 class="_getInTouchHeader">Get in touch!</h3>
-            </div>
-            <div class="_aboutInfoBox _rounded" id="_infoScale">
-                <div class="_aboutSafeZone">
-                    <h1><span class="_coloured">HEY! </span><span class="_aboutSubHeader">I'M RILEY</span></h1>
-                    <h3 style="margin: 0" id="about-p1">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam et metus
+
+            <div class="about-info-background clr-bg-lght trnstn-slw rnd-crnrs z-ind-1" id="js-aib">
+                <div class="about-info-safe-zone">
+                    <h1><span class="clr-main-acnt fnt-48px fnt-styl-prmry">HEY! </span><span class="fnt-styl-prmry fnt-32px">I'M RILEY</span></h1>
+                    <p class="paragraph-spacing fnt-18px fnt-styl-scndry clr-txt-scndry" style="margin: 0" id="about-p1">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam et metus
                         ac ante consequat sodales a ut eros. Suspendisse in dignissim massa, at v
                         arius nulla. Nullam accumsan lectus vitae odio sagittis ornare. Cras quis
                         nibh quam. Cras lacinia gravida nulla, sed consequat nibh commodo at. Pha
                         sellus leo ex, dapibus vel mattis volutpat, rhoncus ut libero. Cras eleme
-                        ntum posuere volutpat. Ut dictum ut ipsum ornare dapibus.</h3>
-                    <h3 style="margin: 1em 0" id="about-p2">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam et metus
+                        ntum posuere volutpat. Ut dictum ut ipsum ornare dapibus.</p>
+                    <p class="paragraph-spacing fnt-18px fnt-styl-scndry clr-txt-scndry" style="margin: 1em 0" id="about-p2">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam et metus
                         ac ante consequat sodales a ut eros. Suspendisse in dignissim massa, at v
                         arius nulla. Nullam accumsan lectus vitae odio sagittis ornare. Cras quis
                         nibh quam. Cras lacinia gravida nulla, sed consequat nibh commodo at. Pha
                         sellus leo ex, dapibus vel mattis volutpat, rhoncus ut libero. Cras eleme
-                        ntum posuere volutpat. Ut dictum ut ipsum ornare dapibus.</h3>
-                    <h3 class="_transition" style="margin: 1em 0; display: none" id="about-p3">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam et metus
+                        ntum posuere volutpat. Ut dictum ut ipsum ornare dapibus.</p>
+                    <p class="paragraph-spacing fnt-18px fnt-styl-scndry clr-txt-scndry" style="margin: 1em 0; display: none" id="about-p3">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam et metus
                         ac ante consequat sodales a ut eros. Suspendisse in dignissim massa, at v
                         arius nulla. Nullam accumsan lectus vitae odio sagittis ornare. Cras quis
                         nibh quam. Cras lacinia gravida nulla, sed consequat nibh commodo at. Pha
                         sellus leo ex, dapibus vel mattis volutpat, rhoncus ut libero. Cras eleme
-                        ntum posuere volutpat. Ut dictum ut ipsum ornare dapibus.</h3>
-                    <div class="_gradient" id="about-gradient"></div>
-                    <div class="_readMore _prevent-select" id="readMore-exp-btn">
-                        <span id="_readMoreText">read more about me</span>
-                        <img src="Assets/Images/AltArrow.png" alt="Arrow" class="_readMoreArrow" id="_readMoreArrow">
+                        ntum posuere volutpat. Ut dictum ut ipsum ornare dapibus.</p>
+                    <div class="text-gradient pos-abs" id="about-gradient"></div>
+                    <div class="read-more fnt-styl-trshry fnt-18px clr-main-acnt pos-abs dsp-flx wdth-max-cntnt trnstn-fst ptr" id="readMore-exp-btn">
+                        <span class="hghlgt-none" id="_readMoreText">read more about me</span>
+                        <img src="Assets/Images/AltArrow.png" alt="Arrow" class="read-more-arrow dsp-flx trnstn-slw" id="js-read-more-arrow">
                     </div>
-                    <div class="_cv">
-                        <a class="_downloadCV"> Download my CV</a>
-                        <span class="_cvAge">Last Updated: YYYY-MM-DD</span>
+                    <div class="cv flt-rght pos-abs dsp-flx">
+                        <a class="btn"> Download my CV</a>
+                        <span class=" cv-age fnt-styl-scndry fnt-16px dsp-flx jstfy-cntr">Last Updated: YYYY-MM-DD</span>
                     </div>
                 </div>
             </div>
@@ -83,5 +82,6 @@
 
 <script src="Pages/Scripts/ChangeTagline.js"></script>
 <script src="Pages/Scripts/Expand.js"></script>
+<script src="https://kit.fontawesome.com/2f48ce0506.js" crossorigin="anonymous"></script>
 </body>
 </html>

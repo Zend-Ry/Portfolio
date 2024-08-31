@@ -1,0 +1,174 @@
+@import "../Utilities/Variables.scss";
+
+// Repeatable classes for font styling
+.fnt-styl-prmry{
+    font-family: $pri-font;
+}
+.fnt-styl-scndry{
+    font-family: $sec-font;
+}
+.fnt-styl-trshry{
+    font-family: $ter-font;
+}
+
+.fnt-bld{
+    font-weight: bold;
+}
+.fnt-bldr{
+    font-weight: bolder;
+}
+
+.fnt-128px{
+    font-size: $h1-size;
+}
+.fnt-48px{
+    font-size: $h2-size;
+}
+.fnt-32px{
+    font-size: $h3-size;
+}
+.fnt-24px{
+    font-size: $h4-size;
+}
+.fnt-18px{
+    font-size: $p-size;
+}
+.fnt-16px{
+    font-size: $bdy-size;
+}
+
+// Repeatable classes for styling
+// Text color
+.clr-txt-prmry{
+    color: var(--PrimaryText);
+}
+.clr-txt-scndry{
+    color: var(--SecondaryText);
+}
+
+// Background color
+.clr-bg-drk{
+    background-color: var(--Background-Dark);
+}
+.clr-bg-lght{
+    background-color: var(--Background-Light);
+}
+.clr-bg-lght-fdd{
+    background-color: var(--Background-Light-Faded);
+}
+
+// Webpage Colour Theme
+.clr-main-acnt{
+    color: var(--MainAccent);
+}
+.clr-main-tntd{
+    color: var(--TintedAccent);
+}
+.clr-main-trnsprnt{
+    color: var(--TransparentAccent);
+}
+
+// Rounded corners
+.rnd-crnrs{
+    border-radius: 20px;
+}
+.rnd-crcle{
+    border-radius: 50%;
+}
+
+// Repeatable classes for positioning
+// Positioning
+.pos-abs{
+    position: absolute;
+}
+.pos-rel{
+    position: relative;
+}
+.pos-fix{
+    position: fixed;
+}
+.pos-inln-blk{
+    display: inline-block;
+}
+
+.paragraph-spacing{
+    margin: $h1-size;
+}
+
+.flt-lft{
+    float: left;
+}
+.flt-rght{
+    float: right;
+}
+
+.dsp-flx{
+    display: flex;
+}
+
+.jstfy-cntr{
+    justify-content: center;
+}
+
+.z-ind-1{
+    z-index: 1;
+}
+.z-ind-2{
+    z-index: 2;
+}
+.z-ind-3{
+    z-index: 3;
+}
+
+// Size
+// Width
+.wdth-max-cntnt{
+    width: max-content;
+}
+.wdth-300px{
+    width: 300px;
+}
+
+// Repeatable classes for selection
+// Selection
+.hghlgt-none{
+    -webkit-user-select: none; /* Safari */
+    user-select: none; /* Standard syntax */
+    -ms-user-select: none; /* IE 10 and IE 11 */
+}
+// Pointer
+.ptr{
+    cursor: pointer;
+}
+
+// Repeatable classes for transitions
+// Transition
+.trnstn-fst{
+    transition: $fast-transition;
+}
+.trnstn-slw{
+    transition: $slow-transition;
+}
+
+// More detailed Repeatable classes
+// Button
+.btn{
+    // Button Design
+    font-family: var(--secondary-font);
+    font-weight: bolder;
+    font-size: 1.5em;
+    color: var(--Background-Dark);
+    background-color: var(--MainAccent);
+    border-radius: 10em;
+    display: flex;
+    justify-content: center;
+    padding: 0.45em 1.5em;
+    transition: 0.1s;
+
+    &:hover {
+        cursor: pointer;
+        background-color: var(--Background-Dark);
+        outline: var(--MainAccent) .25em solid;
+        color: var(--MainAccent);
+    }
+}

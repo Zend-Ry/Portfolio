@@ -1,8 +1,8 @@
 const buttonID = document.querySelector("#readMore-exp-btn");
 const changeText = document.getElementById("_readMoreText");
-const arrowImg = document.getElementById("_readMoreArrow");
+const arrowImg = document.getElementById("js-read-more-arrow");
 
-const infoScale = document.getElementById("_infoScale");
+const infoScale = document.getElementById("js-aib");
 const aboutParagraph3 = document.getElementById("about-p3");
 const aboutSize = document.getElementById("about");
 const aboutGradient = document.getElementById("about-gradient");
