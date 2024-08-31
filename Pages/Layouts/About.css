@@ -1,0 +1,97 @@
+.about {
+  height: 600px;
+  transition: 0.5s;
+}
+.about .profile-picture {
+  width: 300px;
+  height: 300px;
+}
+.about .social-bar {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 300px;
+  z-index: 3;
+}
+.about .social-bar .social-icon {
+  display: inline-block;
+  margin: 0 0.5em;
+  padding: 1em 0.75em;
+  background-color: var(--CircleBackground);
+  border-radius: 500px;
+}
+.about .social-bar .social-icon:hover {
+  cursor: pointer;
+  transition: 0.1s;
+  color: var(--MainAccent);
+  background-color: var(--CircleBackground);
+  border-radius: 500px;
+  text-shadow: 0 0 15px var(--MainAccent);
+  animation: shake 1s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.social-arrow {
+  width: 40px;
+  height: auto;
+  transform: translateX(130px) translateY(10px);
+}
+
+.social-attraction-text {
+  margin-left: 115px;
+  margin-top: 5px;
+  rotate: -15deg;
+  animation: smoothRocking 2s infinite;
+}
+
+.about-info-background {
+  width: 88%;
+  height: 550px;
+  margin-left: 12%;
+  transform: translateY(-400px);
+}
+
+.about-info-safe-zone {
+  width: 75%;
+  height: 90%;
+  margin-left: 17.5%;
+}
+.about-info-safe-zone .text-gradient {
+  width: 80%;
+  height: 12em;
+  margin-left: -1em;
+  background: linear-gradient(0, var(--Background-Light) 60%, var(--Background-Light-Faded));
+  bottom: 1.5em;
+  filter: blur(5px);
+}
+.about-info-safe-zone .read-more {
+  bottom: 0.75em;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  flex-direction: column;
+  transition: 0.2s;
+  align-items: center;
+}
+.about-info-safe-zone .read-more .read-more-arrow {
+  width: 40px;
+  height: auto;
+}
+.about-info-safe-zone .read-more:hover {
+  text-shadow: 0 0 15px var(--MainAccent);
+}
+.about-info-safe-zone .read-more:hover #js-read-more-arrow {
+  animation: bounce 1s;
+  animation-iteration-count: infinite;
+}
+.about-info-safe-zone .cv {
+  bottom: 1em;
+  right: 5em;
+  flex-direction: column;
+}
+.about-info-safe-zone .cv .cv-age {
+  margin: 0.5em 1em;
+}
+
+/*# sourceMappingURL=About.css.map */
