@@ -157,7 +157,7 @@
 }
 
 .btn {
-  font-family: var(--secondary-font);
+  font-family: "JetBrains Mono", monospace;
   font-weight: bolder;
   font-size: 1.5em;
   color: var(--Background-Dark);
