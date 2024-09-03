@@ -11,23 +11,41 @@ const aboutGradient = document.getElementById("about-gradient");
 let Angle = 0;
 
 buttonID.addEventListener("click", function () {
-    Angle += 180 % 360;
 
-    arrowImg.style.transform = "rotate(" + Angle + "deg)";
+    Angle += 180;
+    arrowImg.style.rotate = Angle + "deg";
 
     if (changeText.textContent === "read less about me") {
         changeText.textContent = "read more about me";
+
         infoScale.style.height = "550px";
         aboutSize.style.height = "600px";
+
         aboutGradient.style.animation = "fadeIn 0.3s forwards";
         aboutParagraph3.style.animation = "fadeOut 0.3s forwards";
+
+        arrowImg.id = "js-read-more-arrow";
+
+        setTimeout(() => {
+            aboutParagraph3.style.display = "none";
+        }, 100);
         return;
     }
     changeText.textContent = "read less about me";
-    infoScale.style.height = "825px";
-    aboutSize.style.height = "875px";
-    aboutParagraph3.style.display = "block";
+
+    infoScale.style.height = "775px";
+    aboutSize.style.height = "825px";
+
     aboutGradient.style.animation = "fadeOut 1s forwards";
     aboutParagraph3.style.animation = "fadeIn 1s forwards";
 
+    arrowImg.id = "js-read-more-arrow-reverse";
+
+    setTimeout(() => {
+        aboutParagraph3.style.display = "block";
+    }, 100);
+    return;
+
+
+    aboutParagraph3.style.display = "block";
 });

@@ -6,8 +6,20 @@
   font-family: "JetBrains Mono", monospace;
 }
 
+.fnt-styl-parag {
+  font-family: "SUSE";
+}
+
 .fnt-styl-trshry {
   font-family: "Jua";
+}
+
+.fnt-thn {
+  font-weight: 100;
+}
+
+.fnt-nrm {
+  font-weight: 500;
 }
 
 .fnt-bld {
@@ -118,6 +130,10 @@
   justify-content: center;
 }
 
+.z-ind-0 {
+  z-index: 0;
+}
+
 .z-ind-1 {
   z-index: 1;
 }
@@ -159,20 +175,32 @@
 .btn {
   font-family: "JetBrains Mono", monospace;
   font-weight: bolder;
-  font-size: 1.5em;
   color: var(--Background-Dark);
   background-color: var(--MainAccent);
   border-radius: 10em;
   display: flex;
   justify-content: center;
   padding: 0.45em 1.5em;
-  transition: 0.1s;
+  transition: 0.2s;
 }
 .btn:hover {
   cursor: pointer;
   background-color: var(--Background-Dark);
   outline: var(--MainAccent) 0.25em solid;
   color: var(--MainAccent);
+  transform: scaleX(1.05);
+}
+
+.divier {
+  border-top: 3px solid var(--MainAccent);
+}
+
+.mrg-bottom {
+  margin-bottom: 10em;
+}
+
+.drp-shdw {
+  box-shadow: var(--DropShadow) 0.5em 0.75em 1em;
 }
 
 /*# sourceMappingURL=Repeatables.css.map */

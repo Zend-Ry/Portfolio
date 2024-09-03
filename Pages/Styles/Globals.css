@@ -9,7 +9,9 @@ body {
   margin: 0;
   padding: 0;
   color: var(--PrimaryText);
-  background-color: var(--Background-Dark);
+  background-color: var(--Background-Light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
@@ -26,6 +28,7 @@ a {
 .safe-zone,
 .landing {
   margin: 0 auto;
+  position: relative;
 }
 
 .safe-zone {

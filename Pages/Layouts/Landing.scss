@@ -1,16 +1,63 @@
 @import "../Utilities/Variables.scss";
 
+// Styles relating to the navigation bar
+.nav-links {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  top: 0;
+  background-color: var(--Background-Dark);
+}
+.nav-wide {
+  height: 5vh;
+
+  .nav-link {
+    transform: translateY(1.25em);
+    transition: $slow-transition;
+
+    .reposition {
+      transform: translateY(0);
+    }
+  }
+}
+.nav-narrow {
+  height: 3vh;
+  box-shadow: var(--DropShadow) 0 0.125em 0.125em;
+}
+.nav-link {
+  height: max-content;
+  position: relative;
+  text-decoration: none;
+  padding: 0 5em;
+
+}
+
 // Styles relating to the Initial Text
 .introduction {
   width: 1280px;
   margin: 0 auto;
 }
+
 .landing-name {
-  padding-top: 35vh;
+  padding-top: 20vh;
 }
+
 .landing-header {
   transform: translateY(-$h1-size);
+  padding-bottom: 25vh;
 }
-.tagline{
+
+.tagline {
   display: inline-block;
+}
+
+.dark-background {
+  background-color: var(--Background-Dark);
+  width: 100%;
+  z-index: -5;
+}
+
+.landing-bg {
+  top: 0;
+  height: 120vh;
 }

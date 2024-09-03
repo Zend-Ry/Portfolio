@@ -11,25 +11,20 @@
   }
 
   .social-bar {
-    position: relative;
-    display: flex;
-    justify-content: center;
+    padding-top: 1em;
     width: 300px;
-    z-index: 3;
 
     .social-icon {
       display: inline-block;
       margin: 0 0.5em;
       padding: 1em 0.75em;
       background-color: var(--CircleBackground);
-      border-radius: 500px;
+      border-radius: 100%;
 
       &:hover {
         cursor: pointer;
-        transition: 0.1s;
         color: var(--MainAccent);
-        background-color: var(--CircleBackground);
-        border-radius: 500px;
+        outline: var(--MainAccent) .25em solid;
         text-shadow: 0 0 15px var(--MainAccent);
         animation: shake 1s;
         animation-iteration-count: infinite;
@@ -69,7 +64,7 @@
     width: 80%;
     height: 12em;
     margin-left: -1em;
-    background: linear-gradient(0, var(--Background-Light) 60%, var(--Background-Light-Faded));
+    background: linear-gradient(0, var(--Background-Dark) 60%, var(--Background-Dark-Faded));
     bottom: 1.5em;
     filter: blur(5px);
   }
@@ -87,6 +82,7 @@
     .read-more-arrow {
       width: 40px;
       height: auto;
+      transition: $slow-transition;
     }
 
     &:hover {
@@ -94,6 +90,10 @@
 
       #js-read-more-arrow {
         animation: bounce 1s;
+        animation-iteration-count: infinite;
+      }
+      #js-read-more-arrow-reverse {
+        animation: bounceReverse 1s;
         animation-iteration-count: infinite;
       }
     }
