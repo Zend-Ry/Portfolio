@@ -28,6 +28,9 @@
   text-decoration: none;
   padding: 0 5em;
 }
+.nav-link:hover {
+  color: var(--Text-Primary);
+}
 
 .introduction {
   width: 1280px;
@@ -55,7 +58,12 @@
 
 .landing-bg {
   top: 0;
-  height: 120vh;
+  height: 100em;
+}
+
+.experience-bg {
+  top: 350vh;
+  height: 100vh;
 }
 
 /*# sourceMappingURL=Landing.css.map */

@@ -8,6 +8,7 @@
   top: 0;
   background-color: var(--Background-Dark);
 }
+
 .nav-wide {
   height: 5vh;
 
@@ -20,16 +21,21 @@
     }
   }
 }
+
 .nav-narrow {
   height: 3vh;
   box-shadow: var(--DropShadow) 0 0.125em 0.125em;
 }
+
 .nav-link {
   height: max-content;
   position: relative;
   text-decoration: none;
   padding: 0 5em;
 
+  &:hover {
+    color: var(--Text-Primary);
+  }
 }
 
 // Styles relating to the Initial Text
@@ -59,5 +65,10 @@
 
 .landing-bg {
   top: 0;
-  height: 120vh;
+  height: 100em;
+}
+
+.experience-bg {
+  top: 350vh;
+  height: 100vh;
 }

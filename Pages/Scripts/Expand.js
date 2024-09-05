@@ -18,8 +18,8 @@ buttonID.addEventListener("click", function () {
     if (changeText.textContent === "read less about me") {
         changeText.textContent = "read more about me";
 
-        infoScale.style.height = "550px";
-        aboutSize.style.height = "600px";
+        infoScale.style.height = "900px";
+        aboutSize.style.height = "1200px";
 
         aboutGradient.style.animation = "fadeIn 0.3s forwards";
         aboutParagraph3.style.animation = "fadeOut 0.3s forwards";
@@ -33,8 +33,8 @@ buttonID.addEventListener("click", function () {
     }
     changeText.textContent = "read less about me";
 
-    infoScale.style.height = "775px";
-    aboutSize.style.height = "825px";
+    infoScale.style.height = "1100px";
+    aboutSize.style.height = "1500px";
 
     aboutGradient.style.animation = "fadeOut 1s forwards";
     aboutParagraph3.style.animation = "fadeIn 1s forwards";
@@ -44,8 +44,4 @@ buttonID.addEventListener("click", function () {
     setTimeout(() => {
         aboutParagraph3.style.display = "block";
     }, 100);
-    return;
-
-
-    aboutParagraph3.style.display = "block";
 });

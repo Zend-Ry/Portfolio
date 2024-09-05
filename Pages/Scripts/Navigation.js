@@ -4,6 +4,11 @@ window.onscroll = function () {
 const nav = document.getElementById("navigation");
 const navLinks = document.querySelectorAll(".nav-link");
 
+const home = document.getElementById("home");
+const about = document.getElementById("about");
+const projects = document.getElementById("projects");
+const contact = document.getElementById("contact");
+
 function adjustNav() {
     if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 50) {
         navLinks.forEach(link => {

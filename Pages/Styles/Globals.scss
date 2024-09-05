@@ -13,6 +13,7 @@ body {
   background-color: var(--Background-Light);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
 }
 
 a {
@@ -26,16 +27,12 @@ a {
   background-color: var(--MainAccent);
 }
 
-.safe-zone,
-.landing {
+.landing,
+.hero,
+.about {
   margin: 0 auto;
   position: relative;
-}
-
-.safe-zone {
-  width: 1600px;
-}
-.landing {
   width: 1280px;
+  display: flex;
+  flex-direction: column;
 }
-

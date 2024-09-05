@@ -195,8 +195,12 @@
   border-top: 3px solid var(--MainAccent);
 }
 
-.mrg-bottom {
-  margin-bottom: 10em;
+.mrgn-top {
+  margin-top: 5em;
+}
+
+.mrgn-bot {
+  margin-bottom: 5em;
 }
 
 .drp-shdw {
