@@ -10,7 +10,7 @@
 }
 
 .nav-wide {
-  height: 5vh;
+  height: 75px;
 
   .nav-link {
     transform: translateY(1.25em);
@@ -23,7 +23,7 @@
 }
 
 .nav-narrow {
-  height: 3vh;
+  height: 45px;
   box-shadow: var(--DropShadow) 0 0.125em 0.125em;
 }
 
@@ -31,7 +31,7 @@
   height: max-content;
   position: relative;
   text-decoration: none;
-  padding: 0 5em;
+  padding: 0 25px;
 
   &:hover {
     color: var(--Text-Primary);
@@ -69,6 +69,7 @@
 }
 
 .experience-bg {
-  top: 350vh;
+  top: 3300px;
   height: 100vh;
+  z-index: -1;
 }

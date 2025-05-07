@@ -18,8 +18,8 @@ buttonID.addEventListener("click", function () {
     if (changeText.textContent === "read less about me") {
         changeText.textContent = "read more about me";
 
-        infoScale.style.height = "900px";
-        aboutSize.style.height = "1200px";
+        infoScale.style.paddingBottom = "0px";
+        /*aboutSize.style.height = "1400px";*/
 
         aboutGradient.style.animation = "fadeIn 0.3s forwards";
         aboutParagraph3.style.animation = "fadeOut 0.3s forwards";
@@ -33,8 +33,8 @@ buttonID.addEventListener("click", function () {
     }
     changeText.textContent = "read less about me";
 
-    infoScale.style.height = "1100px";
-    aboutSize.style.height = "1500px";
+    infoScale.style.paddingBottom = "200px";
+    /*aboutSize.style.height = "1400px";*/
 
     aboutGradient.style.animation = "fadeOut 1s forwards";
     aboutParagraph3.style.animation = "fadeIn 1s forwards";

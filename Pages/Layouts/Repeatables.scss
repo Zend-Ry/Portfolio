@@ -45,6 +45,9 @@
 .fnt-16px{
     font-size: $bdy-size;
 }
+.fnt-10px{
+    font-size: $bdy-sml;
+}
 
 // Repeatable classes for styling
 // Text color
@@ -183,7 +186,7 @@
         transform: scaleX(1.05);
     }
 }
-.divier{
+.divider{
     border-top: 3px solid var(--MainAccent);
 }
 .mrgn-top{

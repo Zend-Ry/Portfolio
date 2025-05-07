@@ -3,6 +3,7 @@
 // Styles relating only to the About section
 .about {
   transition: 0.5s;
+  height: 900px;
 
   // Styles for the Left side, containing the profile picture and social links
   .about-picture{
@@ -53,9 +54,10 @@
 // Styles for the Right side, containing the about information
 .about-info-background {
   width: 88%;
-  height: 600px;
+  height: 550px;
   margin-left: 12%;
   transform: translateY(-400px);
+  transition: 0.5s;
 }
 
 // Safe zone for the about information

@@ -28,7 +28,9 @@ a {
 
 .landing,
 .hero,
-.about {
+.about,
+.experience,
+.projects {
   margin: 0 auto;
   position: relative;
   width: 1280px;

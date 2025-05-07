@@ -1,5 +1,6 @@
 .about {
   transition: 0.5s;
+  height: 900px;
 }
 .about .about-picture {
   display: flex;
@@ -46,9 +47,10 @@
 
 .about-info-background {
   width: 88%;
-  height: 600px;
+  height: 550px;
   margin-left: 12%;
   transform: translateY(-400px);
+  transition: 0.5s;
 }
 
 .about-info-safe-zone {

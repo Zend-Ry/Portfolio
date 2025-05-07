@@ -54,6 +54,10 @@
   font-size: 1em;
 }
 
+.fnt-10px {
+  font-size: 0.8em;
+}
+
 .clr-txt-prmry {
   color: var(--PrimaryText);
 }
@@ -191,7 +195,7 @@
   transform: scaleX(1.05);
 }
 
-.divier {
+.divider {
   border-top: 3px solid var(--MainAccent);
 }
 
