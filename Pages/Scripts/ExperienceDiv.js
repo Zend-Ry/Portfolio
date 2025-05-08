@@ -1,4 +1,7 @@
-var algonquinBullets = ["Hands-On Experience - Developed 3D games in a studio-simulated environment", "Game Programming & Design - Gained expertise in gameplay programing, digital imaging, and asset creation", "Final Project & Competitions - Led a team to conceptualize, design, and develop a fully playable game", "Industry-Ready Skills - Trained in C++, C#, Unreal, Unity, and learned critical skills such as teamwork, communication, and time management"];
+var algonquinBullets = ["Hands-On Experience - Developed 3D games in a studio-simulated environment",
+    "Game Programming & Design - Gained expertise in gameplay programing, digital imaging, and asset creation",
+    "Final Project & Competitions - Led a team to conceptualize, design, and develop a fully playable game",
+    "Industry-Ready Skills - Trained in C++, C#, Unreal, Unity, and learned critical skills such as teamwork, communication, and time management",];
 let index = 0;
 
 

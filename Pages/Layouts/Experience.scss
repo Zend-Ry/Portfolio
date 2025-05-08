@@ -4,7 +4,7 @@
   display: flex;
   width: 80%;
   margin: 25px auto;
-  height: 350px;
+  height: max-content;
   border-radius: 15px;
   background-color: var(--Background-Light);
   box-shadow: var(--DropShadow) 0 0.125em 0.125em;
@@ -42,6 +42,7 @@
 
 #allProjects-btn {
   padding: 50px 0;
+  justify-content: right;
 }
 
 .projects-heading {
@@ -51,7 +52,7 @@
 .projects-item {
   display: inline-block;
   width: 500px;
-  height: 900px;
+  height: max-content;
   margin: 0 65px 15px 65px;
   padding: 10px 0;
   border-radius: 15px;
@@ -65,7 +66,7 @@
 
   .project-img {
     width: 100%;
-    height: auto;
+    height: 275px;
     border-radius: 15px 15px 0 0;
     transform: translateY(-10px);
     background-color: var(--Background-Light);
@@ -76,7 +77,7 @@
     margin: 0 auto;
   }
 
-  .project-tags {
+  .project-tags, .project-year {
     width: 450px;
     height: max-content;
     margin: 0 auto;
@@ -97,7 +98,7 @@
 
   .project-link {
     height: 20px;
-    width: 90px;
+    width: max-content;
     padding: 10px 25px;
     margin: 15px auto;
   }

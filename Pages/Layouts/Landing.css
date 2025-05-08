@@ -50,6 +50,20 @@
   display: inline-block;
 }
 
+.refresh-quote {
+  display: inline-block;
+  width: 50px;
+  height: 50px;
+  padding: 0 10px;
+  margin: 0 5px;
+  font-size: 3em;
+  color: var(--Text-Primary);
+}
+.refresh-quote:hover {
+  color: var(--Text-Secondary);
+  cursor: pointer;
+}
+
 .dark-background {
   background-color: var(--Background-Dark);
   width: 100%;
@@ -65,6 +79,41 @@
   top: 3300px;
   height: 100vh;
   z-index: -1;
+}
+
+.footer {
+  display: block;
+  bottom: 0;
+  width: 100%;
+  margin: 0 auto;
+  height: max-content;
+  background-color: var(--Background-Dark);
+}
+.footer .footer-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+}
+.footer .footer-content .footer-left, .footer .footer-content .footer-right {
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  padding: 10px 200px;
+}
+.footer .footer-content .footer-left .link, .footer .footer-content .footer-right .link {
+  padding: 10px;
+  margin: 5px 15px;
+  text-align: left;
+}
+.footer .footer-content .footer-left .link i, .footer .footer-content .footer-right .link i {
+  transform: translateY(50%);
+  padding: 0 15px;
+}
+.footer .footer-content .footer-left .link a, .footer .footer-content .footer-right .link a {
+  text-decoration: none;
+  color: var(--Text-Primary);
 }
 
 /*# sourceMappingURL=Landing.css.map */
