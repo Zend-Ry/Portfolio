@@ -32,7 +32,10 @@ export const heroFades = [
   `linear-gradient(to bottom, ${bg(0)} 55%, ${bg(1)} 100%)`,
 ]
 export const bandFade = [`linear-gradient(to right, ${bg(0.9)} 0%, ${bg(0.2)} 100%)`]
+export const nextFade = [`linear-gradient(to right, ${bg(0.95)} 0%, ${bg(0.7)} 50%, ${bg(0.2)} 100%)`]
 export const imageHeroFades = [
   `linear-gradient(to right, ${bg(0.92)} 0%, ${bg(0.5)} 50%, ${bg(0)} 85%)`,
   `linear-gradient(to bottom, ${bg(0.6)} 0%, ${bg(0)} 20%, ${bg(0)} 50%, ${bg(1)} 100%)`,
 ]
+// Phones: one top-to-bottom fade ("Mobile · Pantry Raid" board)
+export const imageHeroFadeMobile = `linear-gradient(to bottom, ${bg(0.6)} 0%, ${bg(0.55)} 35%, ${bg(1)} 100%)`

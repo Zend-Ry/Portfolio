@@ -61,9 +61,19 @@ export function SectionTitle({ label, title }: { label: string; title: string })
 }
 
 /** Image, or a placeholder until a real image is added */
-export function MediaBox({ media, className = '' }: { media: Media; className?: string }) {
+export function MediaBox({ media, contain, className = '' }: { media: Media; contain?: boolean; className?: string }) {
   if (media.src) {
-    return <img src={media.src} alt={media.caption ?? media.label} className={`object-cover ${className}`} />
+    const fit = contain ? 'object-contain' : `object-cover ${media.top ? 'object-top' : ''}`
+    const img = <img src={media.src} alt={media.caption ?? media.label} loading="lazy" className={`${fit} ${className}`} />
+    if (!media.badge) return img
+    return (
+      <div className={`relative ${className}`}>
+        <img src={media.src} alt={media.caption ?? media.label} loading="lazy" className={`size-full ${fit} rounded-[inherit]`} />
+        <span className="absolute top-3 left-3 rounded-md bg-black/70 px-2 py-1 font-label text-[11px] leading-[1.35] font-bold tracking-[2px] text-white">
+          {media.badge}
+        </span>
+      </div>
+    )
   }
   return (
     <div

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Nav from '../components/Nav'
-import Swirl, { bandFade, heroFades, imageHeroFades } from '../components/Swirl'
+import Swirl, { bandFade, heroFades, imageHeroFadeMobile, imageHeroFades, nextFade } from '../components/Swirl'
 import { Button, Dot, MediaBox } from '../components/ui'
 import { projects, type MediaRow, type Section } from '../data/projects'
 import NotFound from './NotFound'
@@ -56,11 +56,17 @@ function Row({ row }: { row: MediaRow }) {
       {row.items.map((item, i) => (
         <figure key={i} className="flex flex-col gap-2.5">
           {row.framed ? (
-            <div className="flex aspect-[282/320] items-center justify-center rounded-xl border border-line bg-card p-4 max-lg:p-2">
-              <MediaBox media={item} className="size-full rounded-lg" />
+            <div className="relative aspect-[282/320] overflow-hidden rounded-xl border border-line bg-card">
+              <MediaBox media={item} contain className="absolute inset-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)] rounded-lg max-lg:inset-2 max-lg:h-[calc(100%-1rem)] max-lg:w-[calc(100%-1rem)]" />
             </div>
           ) : (
-            <MediaBox media={item} className={`w-full rounded-xl max-lg:rounded-lg ${rowAspect[row.columns]}`} />
+            // overflow-hidden stops a tall image from stretching the box past its aspect ratio
+            <div
+              style={row.aspect ? { aspectRatio: row.aspect } : undefined}
+              className={`relative overflow-hidden rounded-xl max-lg:rounded-lg ${row.aspect ? '' : rowAspect[row.columns]}`}
+            >
+              <MediaBox media={item} className="absolute inset-0 size-full" />
+            </div>
           )}
           {item.caption && <figcaption className="eyebrow text-[13px] tracking-[2px] text-muted max-lg:text-[11px]">{item.caption}</figcaption>}
         </figure>
@@ -103,7 +109,12 @@ function Block({ section, n }: { section: Section; n: number }) {
           {number(n)}
           {heading(section.title)}
           <div className="flex items-center gap-10 rounded-[14px] border border-line bg-card p-8 max-lg:flex-col max-lg:items-start max-lg:gap-5 max-lg:p-5">
-            <MediaBox media={section.logo} className="h-[150px] w-[300px] shrink-0 rounded-[10px] max-lg:w-full" />
+            <div
+              style={{ background: section.logoBackground }}
+              className="flex h-[150px] w-[300px] shrink-0 items-center justify-center rounded-[10px] px-5 max-lg:w-full"
+            >
+              <MediaBox media={section.logo} contain className="size-full rounded-[10px]" />
+            </div>
             <div className="flex flex-col gap-3">
               <h3 className="font-title text-2xl leading-[1.35] font-bold">{section.name}</h3>
               <p className="leading-[1.65] text-soft">{section.text}</p>
@@ -150,10 +161,11 @@ export default function Project() {
   return (
     <main>
       <header className="relative min-h-[720px] max-lg:min-h-[640px]">
-        {project.image.src ? (
+        {project.hero ? (
           <div aria-hidden="true" className="absolute inset-0">
-            <img src={project.image.src} alt="" className="size-full object-cover" />
-            {imageHeroFades.map((f) => <div key={f} className="absolute inset-0" style={{ background: f }} />)}
+            <img src={project.hero} alt="" className="size-full object-cover" />
+            {imageHeroFades.map((f) => <div key={f} className="absolute inset-0 max-lg:hidden" style={{ background: f }} />)}
+            <div className="absolute inset-0 lg:hidden" style={{ background: imageHeroFadeMobile }} />
           </div>
         ) : (
           <Swirl tint="hero" fades={heroFades} />
@@ -164,7 +176,13 @@ export default function Project() {
           <p className="eyebrow text-sm tracking-[3px] whitespace-pre text-accent max-lg:text-[11px] max-lg:tracking-[2.5px]">
             {`${project.kind}  ·  ${project.year}  ·  ${project.status}`}
           </p>
-          <h1 className="max-w-[640px] font-title text-7xl leading-[1.05] font-bold max-lg:text-5xl">{project.title}</h1>
+          {project.logo ? (
+            <h1>
+              <img src={project.logo} alt={project.title} className="h-[195px] max-w-full max-lg:h-32" />
+            </h1>
+          ) : (
+            <h1 className="max-w-[640px] font-title text-7xl leading-[1.05] font-bold max-lg:text-5xl">{project.title}</h1>
+          )}
           <p className="max-w-[580px] text-xl leading-[1.55] text-soft max-lg:text-base">{project.intro}</p>
           {project.link && (
             <Button href={project.link.href} icon="arrowUpRight" className="max-lg:w-full">{project.link.label}</Button>
@@ -224,7 +242,14 @@ export default function Project() {
       {next !== project && (
         <div className="wrap pt-8 pb-16">
           <Link to={`/projects/${next.slug}`} className="group relative block overflow-hidden rounded-2xl">
-            <Swirl tint="alt" fades={bandFade} />
+            {next.image.src ? (
+              <div aria-hidden="true" className="absolute inset-0">
+                <img src={next.image.src} alt="" className="size-full object-cover" />
+                {nextFade.map((f) => <div key={f} className="absolute inset-0" style={{ background: f }} />)}
+              </div>
+            ) : (
+              <Swirl tint="alt" fades={bandFade} />
+            )}
             <div className="relative flex flex-col gap-3 px-14 py-16 max-lg:px-6 max-lg:py-10">
               <p className="eyebrow text-sm tracking-[3px] text-accent">Next project</p>
               <p className="font-title text-[44px] leading-[1.2] font-bold max-lg:text-3xl">
