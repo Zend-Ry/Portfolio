@@ -1,19 +1,21 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import Nav from '../components/Nav'
 import ProjectCard from '../components/ProjectCard'
 import Swirl, { heroFades } from '../components/Swirl'
 import { projects, type Kind } from '../data/projects'
 
-const filters: { label: string; kind?: Kind }[] = [
+// `type` is the ?type= value in the address, so a filter can be linked to
+const filters: { label: string; type?: string; kind?: Kind }[] = [
   { label: 'All' },
-  { label: 'Games', kind: 'Game' },
-  { label: 'Tools', kind: 'Tool' },
-  { label: 'Web', kind: 'Web' },
+  { label: 'Games', type: 'games', kind: 'Game' },
+  { label: 'Tools', type: 'tools', kind: 'Tool' },
+  { label: 'Web', type: 'web', kind: 'Web' },
 ]
 
 export default function Projects() {
-  const [kind, setKind] = useState<Kind | undefined>()
+  const [params, setParams] = useSearchParams()
+  const kind = filters.find((f) => f.type && f.type === params.get('type'))?.kind
   const [newestFirst, setNewestFirst] = useState(true)
 
   const shown = projects.filter((p) => !kind || p.kind === kind)
@@ -43,7 +45,7 @@ export default function Projects() {
               <button
                 key={f.label}
                 type="button"
-                onClick={() => setKind(f.kind)}
+                onClick={() => setParams(f.type ? { type: f.type } : {}, { replace: true })}
                 aria-pressed={active}
                 className={`flex items-center gap-2 rounded-full px-4 py-2.5 text-[15px] leading-[1.35] font-semibold ${
                   active ? 'bg-accent text-ink' : 'border border-line bg-card text-text hover:border-accent/50'

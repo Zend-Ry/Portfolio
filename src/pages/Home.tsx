@@ -55,19 +55,30 @@ function BuildsAnything() {
     <section className="wrap flex flex-col gap-8 pt-6 pb-24 max-lg:gap-4 max-lg:pt-4 max-lg:pb-14">
       <p className="eyebrow text-sm tracking-[3px] text-accent max-lg:text-xs max-lg:tracking-[2.5px]">Builds anything</p>
       <div className="grid grid-cols-4 gap-6 max-lg:grid-cols-2 max-lg:gap-2.5">
-        {areas.map((area) => (
-          <div key={area.title} className="flex flex-col gap-3.5 rounded-xl border border-line bg-card p-6 max-lg:gap-2.5 max-lg:p-4">
-            <span
-              className={`flex size-11 items-center justify-center rounded-[10px] max-lg:size-9 max-lg:rounded-lg ${
-                area.tone === 'accent' ? 'bg-accent/14 text-accent' : 'bg-accent-2/14 text-accent-2'
-              }`}
-            >
-              <Icon name={area.icon as IconName} size={22} />
-            </span>
-            <h3 className="font-title text-[22px] leading-[1.35] font-bold max-lg:text-base">{area.title}</h3>
-            <p className="text-[15px] leading-[1.55] text-muted max-lg:text-[13px] max-lg:leading-[1.5]">{area.text}</p>
-          </div>
-        ))}
+        {areas.map((area) => {
+          const content = (
+            <>
+              <span
+                className={`flex size-11 items-center justify-center rounded-[10px] max-lg:size-9 max-lg:rounded-lg ${
+                  area.tone === 'accent' ? 'bg-accent/14 text-accent' : 'bg-accent-2/14 text-accent-2'
+                }`}
+              >
+                <Icon name={area.icon as IconName} size={22} />
+              </span>
+              <h3 className="font-title text-[22px] leading-[1.35] font-bold max-lg:text-base">{area.title}</h3>
+              <p className="text-[15px] leading-[1.55] text-muted max-lg:text-[13px] max-lg:leading-[1.5]">{area.text}</p>
+            </>
+          )
+          const cls = 'flex flex-col gap-3.5 rounded-xl border border-line bg-card p-6 max-lg:gap-2.5 max-lg:p-4'
+          // Areas with a project type link to /projects filtered to it
+          return area.filter ? (
+            <Link key={area.title} to={`/projects?type=${area.filter}`} className={`${cls} transition-colors hover:border-accent/50`}>
+              {content}
+            </Link>
+          ) : (
+            <div key={area.title} className={cls}>{content}</div>
+          )
+        })}
       </div>
     </section>
   )

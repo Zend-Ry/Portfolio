@@ -11,24 +11,28 @@ export const areas = [
     title: 'Games',
     icon: 'gamepad',
     tone: 'accent',
+    filter: 'games',
     text: 'Unity and Unreal gameplay, systems and UI. One game shipped on Steam.',
   },
   {
     title: 'Tools',
     icon: 'wrench',
     tone: 'accent-2',
+    filter: 'tools',
     text: 'Desktop apps and helpers in C# and XAML that make other work faster.',
   },
   {
     title: 'Web',
     icon: 'globe',
     tone: 'accent',
+    filter: 'web',
     text: 'React and TypeScript sites, from studio pages to this portfolio.',
   },
   {
     title: 'Infrastructure',
     icon: 'server',
     tone: 'accent-2',
+    filter: undefined,
     text: 'A two-node Proxmox homelab with self-hosted services. It runs this site.',
   },
 ] as const
