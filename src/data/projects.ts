@@ -1,7 +1,10 @@
 import arcanaCard from '../assets/projects/arcana/card.webp'
 import arcanaCollection from '../assets/projects/arcana/collection.webp'
 import arcanaHome from '../assets/projects/arcana/home.webp'
+import arcanaPackCard from '../assets/projects/arcana/pack-card.webp'
 import arcanaPack from '../assets/projects/arcana/pack-reveal.webp'
+import arcanaPackSummary from '../assets/projects/arcana/pack-summary.webp'
+import arcanaPackTear from '../assets/projects/arcana/pack-tear.webp'
 import arcanaScan from '../assets/projects/arcana/scan.webp'
 import arcanaScanned from '../assets/projects/arcana/scanned-list.webp'
 import arcanaSearch from '../assets/projects/arcana/search.webp'
@@ -72,15 +75,15 @@ export const projects: Project[] = [
     kind: 'Tool',
     year: 2026,
     status: 'In development',
-    summary: 'A Magic: The Gathering collection app for tracking card prices, searching, scanning and opening packs.',
+    summary: 'A Magic: The Gathering collection app for tracking card prices, searching and opening packs.',
     intro:
-      'A Magic: The Gathering collection app for desktop and phone. It tracks what your collection is worth, finds any printing, scans cards with your camera and opens packs.',
-    tags: ['UI/UX', 'Penpot', 'Mobile'],
+      'A Magic: The Gathering collection app for desktop and phone. It tracks what your collection is worth, finds any printing and opens real booster packs.',
+    tags: ['UI/UX', 'React Native', 'Mobile'],
     image: { label: 'Arcana home screen', src: arcanaHome, top: true },
     facts: [
-      { label: 'My role', value: 'UI/UX design' },
+      { label: 'My role', value: 'Design and development' },
       { label: 'Team', value: 'Solo' },
-      { label: 'Built with', value: 'Penpot' },
+      { label: 'Built with', value: 'Penpot, Expo, React Native' },
       { label: 'Released', value: 'In development' },
     ],
     sections: [
@@ -90,6 +93,7 @@ export const projects: Project[] = [
         paragraphs: [
           'Arcana is a collection manager for Magic: The Gathering players. It shows what your cards are worth, how their prices move, and gets new cards into your collection fast.',
           'Every screen is designed for desktop and phone, including loading, empty and offline states.',
+          'The app runs on phones and in the browser. Prices come from Scryfall, from TCGplayer or Cardmarket in your currency, and refresh daily in the background with alerts for big moves. Your collection stays on your device, with CSV import, export and backups.',
         ],
       },
       {
@@ -124,8 +128,7 @@ export const projects: Project[] = [
         type: 'text',
         title: 'On your phone',
         paragraphs: [
-          'Point the camera at a card to add it. Each scan confirms the card and its price, and the scanned list lets you fix quantities before adding them all at once.',
-          'Packs reveal cards one at a time, like opening them for real.',
+          'The scanner is designed to add a card by pointing the camera at it, with a scanned list to fix quantities before adding them all at once. The camera preview and scanned list are built; card recognition is next.',
         ],
         rows: [
           {
@@ -148,11 +151,31 @@ export const projects: Project[] = [
         rows: [{ columns: 1, aspect: '1440/900', items: [{ label: 'Collection', src: arcanaCollection, caption: 'Collection' }] }],
       },
       {
+        type: 'text',
+        title: 'Opening packs',
+        paragraphs: [
+          'Pick any set and booster type and open a pack or a whole box. Contents follow each set’s real booster sheets from MTGJSON.',
+          'Drag across the top to tear the pack, then swipe through the cards one at a time. The summary shows the pack’s value and best pull, and can add every card to a virtual collection.',
+        ],
+        rows: [
+          {
+            columns: 2,
+            aspect: '1440/900',
+            items: [
+              { label: 'Tearing a pack', src: arcanaPackTear, caption: 'Tear to open' },
+              { label: 'Card reveal', src: arcanaPackCard, caption: 'Reveal' },
+            ],
+          },
+          { columns: 1, aspect: '1440/900', items: [{ label: 'Pack summary', src: arcanaPackSummary, caption: 'Pack summary' }] },
+        ],
+      },
+      {
         type: 'list',
         title: 'My part',
-        intro: 'I designed the app on my own in Penpot while it’s being built.',
+        intro: 'I designed the app in Penpot and built it in Expo and React Native.',
         items: [
           { title: 'UI/UX design', text: 'Every screen for desktop and phone' },
+          { title: 'Development', text: 'Search, collections, prices and pack opening' },
           { title: 'Design system', text: 'Colours, type and components' },
           { title: 'States', text: 'Loading, empty, offline and error screens' },
         ],
