@@ -41,9 +41,9 @@ export const engines = ['Unity', 'Unreal Engine', 'Blender', '3ds Max', 'Git', '
 export const languages = ['C#', 'C++', 'TypeScript', 'JavaScript', 'Java', 'HTML/CSS', 'XAML']
 
 export const experience = [
-  { title: 'Receiver', where: 'Canada Computers · Ottawa, ON', when: '2023 – Present', tone: 'accent' },
-  { title: 'Game Development, Advanced Diploma', where: 'Algonquin College · Ottawa, ON', when: '2025', tone: 'accent-2' },
-  { title: 'Technology Consultant', where: 'Staples · Huntsville, ON', when: '2018 – 2022', tone: 'accent' },
+  { title: 'Receiver / Team Member', where: 'Canada Computers · Ottawa, ON', when: '2023 – Present', tone: 'accent' },
+  { title: 'Game Development, Advanced Diploma', where: 'Algonquin College · Ottawa, ON', when: '2022 – 2025', tone: 'accent-2' },
+  { title: 'Technology Consultant (Lead)', where: 'Staples · Huntsville, ON', when: '2018 – 2022', tone: 'accent' },
 ] as const
 
 export const quotes = [
