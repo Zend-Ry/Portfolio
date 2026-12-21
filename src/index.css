@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+/* Daily palettes from the Penpot boards "F · Swirl — Home · Day 1/2/3". */
+:root,
+[data-theme='green-violet'] {
+  --bg: #0a0f0d;
+  --card: #121a17;
+  --line: #1f2b26;
+  --chip: #1a2420;
+  --text: #eaf2ee;
+  --soft: #c9d6cf;
+  --muted: #8fa39a;
+  --quote: #a3b5ac;
+  --accent: #5fbe86;
+  --accent-2: #b06bff;
+  --ink: #06120c;
+  --hero-tint: transparent;
+  --hero-tint-blend: normal;
+  --alt-tint: #7c3aed;
+  --alt-tint-blend: hue;
+  --contact-label: #d4b4ff;
+  --contact-body: #d9d2e6;
+}
+
+[data-theme='green-gold'] {
+  --accent-2: #d4a24c;
+  --alt-tint: #b8913f;
+  --alt-tint-blend: color;
+  --contact-label: #f0d9a8;
+  --contact-body: #e6ddcb;
+}
+
+[data-theme='violet-green'] {
+  --bg: #0d0b12;
+  --card: #17131f;
+  --line: #2a2236;
+  --chip: #211b2b;
+  --text: #f0eef4;
+  --soft: #d3ccdd;
+  --muted: #a39ab3;
+  --quote: #b3a8c2;
+  --accent: #b06bff;
+  --accent-2: #5fbe86;
+  --ink: #160a26;
+  --hero-tint: #7c3aed;
+  --hero-tint-blend: hue;
+  --alt-tint: transparent;
+  --alt-tint-blend: normal;
+  --contact-label: #b8f0cf;
+  --contact-body: #d2e6da;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-chip: var(--chip);
+  --color-text: var(--text);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-quote: var(--quote);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-ink: var(--ink);
+  --color-contact-label: var(--contact-label);
+  --color-contact-body: var(--contact-body);
+
+  --font-label: 'Chakra Petch', sans-serif;
+  --font-title: 'Sora', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 1200px content column; 24px side margins on small screens */
+.wrap {
+  width: min(1200px, 100% - 48px);
+  margin-inline: auto;
+}
+
+/* Small caps label used for eyebrows, meta and captions */
+.eyebrow {
+  font-family: var(--font-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
