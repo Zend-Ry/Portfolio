@@ -1,9 +1,12 @@
+// Imported so the built file name changes with its contents and caches never serve an old copy
+import resume from '../assets/resume.pdf'
+
 export const links = {
   github: 'https://github.com/Zend-Ry',
   linkedin: 'https://www.linkedin.com/in/rileydaigle/',
   linkedinMessage: 'https://www.linkedin.com/messaging/compose/?to=rileydaigle',
   instagram: 'https://www.instagram.com/riley.cc.daigle/',
-  resume: '/resume.pdf',
+  resume,
 }
 
 export const areas = [
