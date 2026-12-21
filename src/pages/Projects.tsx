@@ -27,7 +27,7 @@ export default function Projects() {
         <Swirl tint="hero" fades={heroFades} />
         <Nav current="Work" />
         <div className="wrap relative flex flex-col items-start gap-[18px] pt-[62px] max-lg:pt-10">
-          <Link to="/" className="text-sm leading-[1.35] font-medium text-soft hover:text-text">←  Home</Link>
+          <Link to="/" className="-my-3 py-3 text-sm leading-[1.35] font-medium text-soft hover:text-text">←  Home</Link>
           <p className="eyebrow text-sm tracking-[3px] text-accent">Projects</p>
           <h1 className="font-title text-[64px] leading-[1.05] font-bold max-lg:text-[40px]">All projects</h1>
           <p className="text-xl leading-[1.35] text-soft max-lg:text-base">

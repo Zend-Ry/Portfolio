@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Nav from '../components/Nav'
 import Swirl, { bandFade, heroFades, imageHeroFadeMobile, imageHeroFades, nextFade } from '../components/Swirl'
 import { Button, Dot, MediaBox } from '../components/ui'
-import { projects, type MediaRow, type Section } from '../data/projects'
+import { projects, type Media, type MediaRow, type Section } from '../data/projects'
 import NotFound from './NotFound'
 
 const sectionId = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -50,22 +50,63 @@ const paragraphs = (items: string[], small = false) =>
 const rowAspect = { 1: 'aspect-[2/1]', 2: 'aspect-[432/260]', 3: 'aspect-square' }
 const rowCols = { 1: 'grid-cols-1', 2: 'grid-cols-2', 3: 'grid-cols-3' }
 
-function Row({ row }: { row: MediaRow }) {
+type Open = (media: Media) => void
+
+/** Wraps an image so a click or tap opens it full size */
+function Zoom({ media, onOpen, className, children }: { media: Media; onOpen: Open; className: string; children: ReactNode }) {
+  if (!media.src) return <div className={className}>{children}</div>
+  return (
+    <button type="button" onClick={() => onOpen(media)} aria-label={`Open ${media.caption ?? media.label} full size`} className={`block cursor-zoom-in ${className}`}>
+      {children}
+    </button>
+  )
+}
+
+/** Full-screen view of one image; click, tap or Esc closes it */
+function Lightbox({ media, onClose }: { media: Media | null; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    if (media) ref.current?.showModal()
+  }, [media])
+  return (
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      onClick={() => ref.current?.close()}
+      className="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-black/90"
+    >
+      {/* On portrait screens wide images keep their height and scroll sideways */}
+      {media && (
+        <div className="max-w-[96vw] overflow-x-auto rounded-lg">
+          <img
+            src={media.src}
+            alt={media.caption ?? media.label}
+            className="max-h-[92vh] max-w-[96vw] cursor-zoom-out object-contain portrait:h-[80vh] portrait:max-h-none portrait:w-auto portrait:max-w-none"
+          />
+        </div>
+      )}
+    </dialog>
+  )
+}
+
+function Row({ row, onOpen }: { row: MediaRow; onOpen: Open }) {
   return (
     <div className={`grid gap-4 max-lg:gap-2 ${rowCols[row.columns]}`}>
       {row.items.map((item, i) => (
         <figure key={i} className="flex flex-col gap-2.5">
           {row.framed ? (
-            <div className="relative aspect-[282/320] overflow-hidden rounded-xl border border-line bg-card">
+            <Zoom media={item} onOpen={onOpen} className="relative aspect-[282/320] w-full overflow-hidden rounded-xl border border-line bg-card">
               <MediaBox media={item} contain className="absolute inset-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)] rounded-lg max-lg:inset-2 max-lg:h-[calc(100%-1rem)] max-lg:w-[calc(100%-1rem)]" />
-            </div>
+            </Zoom>
           ) : (
             // overflow-hidden stops a tall image from stretching the box past its aspect ratio
             <div
               style={row.aspect ? { aspectRatio: row.aspect } : undefined}
               className={`relative overflow-hidden rounded-xl max-lg:rounded-lg ${row.aspect ? '' : rowAspect[row.columns]}`}
             >
-              <MediaBox media={item} className="absolute inset-0 size-full" />
+              <Zoom media={item} onOpen={onOpen} className="absolute inset-0 size-full">
+                <MediaBox media={item} className="size-full" />
+              </Zoom>
             </div>
           )}
           {item.caption && <figcaption className="eyebrow text-[13px] tracking-[2px] text-muted max-lg:text-[11px]">{item.caption}</figcaption>}
@@ -75,7 +116,7 @@ function Row({ row }: { row: MediaRow }) {
   )
 }
 
-function Block({ section, n }: { section: Section; n: number }) {
+function Block({ section, n, onOpen }: { section: Section; n: number; onOpen: Open }) {
   const id = sectionId(section.title)
   const base = 'flex scroll-mt-6 flex-col gap-5 max-lg:gap-3.5'
 
@@ -86,7 +127,7 @@ function Block({ section, n }: { section: Section; n: number }) {
           {number(n)}
           {heading(section.title)}
           {paragraphs(section.paragraphs)}
-          {section.rows?.map((row, i) => <Row key={i} row={row} />)}
+          {section.rows?.map((row, i) => <Row key={i} row={row} onOpen={onOpen} />)}
         </section>
       )
     case 'split':
@@ -100,7 +141,9 @@ function Block({ section, n }: { section: Section; n: number }) {
             {heading(section.title, true)}
             {paragraphs(section.paragraphs, true)}
           </div>
-          <MediaBox media={section.media} className="aspect-[440/300] w-[440px] shrink-0 rounded-xl max-lg:aspect-[342/192] max-lg:w-full" />
+          <Zoom media={section.media} onOpen={onOpen} className="aspect-[440/300] w-[440px] shrink-0 overflow-hidden rounded-xl max-lg:aspect-[342/192] max-lg:w-full">
+            <MediaBox media={section.media} className="size-full" />
+          </Zoom>
         </section>
       )
     case 'team':
@@ -150,6 +193,7 @@ export default function Project() {
   const index = ordered.findIndex((p) => p.slug === slug)
   const project = ordered[index]
 
+  const [viewing, setViewing] = useState<Media | null>(null)
   const active = useActiveSection(project?.sections.map((s) => sectionId(s.title)).join(' ') ?? '')
 
   if (!project) return <NotFound />
@@ -172,7 +216,7 @@ export default function Project() {
         )}
         <Nav current="Work" />
         <div className="wrap relative flex flex-col items-start gap-6 pt-[82px] pb-16 max-lg:gap-4 max-lg:pt-[46px]">
-          <Link to="/projects" className="text-sm leading-[1.35] font-medium text-soft hover:text-text">←  All projects</Link>
+          <Link to="/projects" className="-my-3 py-3 text-sm leading-[1.35] font-medium text-soft hover:text-text">←  All projects</Link>
           <p className="eyebrow text-sm tracking-[3px] whitespace-pre text-accent max-lg:text-[11px] max-lg:tracking-[2.5px]">
             {`${project.kind}  ·  ${project.year}  ·  ${project.status}`}
           </p>
@@ -234,7 +278,7 @@ export default function Project() {
 
         <div className="flex min-w-0 flex-1 flex-col gap-[72px] max-lg:gap-12">
           {project.sections.map((section, i) => (
-            <Block key={section.title} section={section} n={i + 1} />
+            <Block key={section.title} section={section} n={i + 1} onOpen={setViewing} />
           ))}
         </div>
       </div>
@@ -262,6 +306,7 @@ export default function Project() {
           </Link>
         </div>
       )}
+      <Lightbox media={viewing} onClose={() => setViewing(null)} />
     </main>
   )
 }
